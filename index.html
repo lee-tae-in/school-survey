@@ -78,9 +78,15 @@ for (const a of document.querySelectorAll('[data-link]')) {
 const END = new Date('2026-12-28T23:59:00+09:00').getTime();
 const left = document.getElementById('timer-left'), label = document.getElementById('timer-label');
 const two = n => String(n).padStart(2, '0');
+function closeSurvey() {
+  const a = document.querySelector('[data-link=survey]');
+  a.removeAttribute('href');
+  a.setAttribute('aria-disabled', 'true');
+  a.textContent = '종료되었습니다';
+}
 function tick() {
   const sec = Math.ceil((END - Date.now()) / 1000);
-  if (sec <= 0) { label.textContent = '설문 기간 종료'; left.textContent = '마감되었습니다'; return; }
+  if (sec <= 0) { label.textContent = '설문 기간 종료'; left.textContent = '마감되었습니다'; closeSurvey(); return; }
   const d = Math.floor(sec / 86400);
   left.textContent = (d ? d + '일 ' : '') + two(Math.floor(sec / 3600) % 24) + ':' + two(Math.floor(sec / 60) % 60) + ':' + two(sec % 60);
   setTimeout(tick, 1000 - Date.now() % 1000);
